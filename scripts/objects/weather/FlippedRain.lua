@@ -30,7 +30,8 @@ function FlippedRain:onThreshold()
             local y = math.random(0, 40)
             local worldx, worldy = self:getRelativePos(x, 0 - y, self.addto)
             local rain = FlippedRainPiece("world/flippedrain", number, worldx - SCREEN_WIDTH/2, worldy, speedmult * 20, self)
-            if self:getPieceAmount(rain) < 45 then self:addPiece(rain) end -- controls how many pieces can be on the screen at once
+            -- It needs to check for the Piece class, and not for the instance, otherwise getPieceAmount() will always be 0, due to child:includes(piece) firing false.
+            if self:getPieceAmount(FlippedRainPiece) < 45 then self:addPiece(rain) end -- controls how many pieces can be on the screen at once
         end
     end
 end
